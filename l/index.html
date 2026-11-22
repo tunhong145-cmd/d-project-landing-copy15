@@ -1,37 +1,99 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
- <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
- <meta name="theme-color" content="#f0d7ca" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#29201d" media="(prefers-color-scheme: dark)"><title>資金需求線上評估</title>
- <link rel="stylesheet" href="base.css?v=20261106-mi-unified"><link rel="stylesheet" href="notice.css?v=20261106-mi-unified"><link rel="stylesheet" href="ice.css?v=20261106-mi-unified">
- <link rel="stylesheet" href="copper-c/optical-blue.css?v=20261119-1"><link rel="stylesheet" href="copper-c/copper-dawn.css?v=20261119-1">
- <script src="../repo-pixels.js?v=20261010-1"></script><script src="app.js?v=20261120-l-pilot" defer></script><script src="notice.js?v=20261106-mi-unified" defer></script><script src="ice.js?v=20261106-mi-unified" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="選擇需求金額與還款期數，線上試算每月還款。">
+  <title>資金需求線上評估｜至樂國際有限公司</title>
+  <link rel="stylesheet" href="./copper.css?v=1">
+  <script type="module" src="./intake.js?v=1"></script>
 </head>
-<body><main class="app copper-dawn">
- <header class="intro-module"><img class="optical-hero-image" src="copper-dawn-hero.webp" width="1040" height="693" fetchpriority="high" alt=""><div class="copper-brand"><span class="company-name">至樂國際有限公司</span><span class="copper-service">線上額度評估</span></div><div class="top"><button id="back" aria-label="返回上一頁">‹</button><h1>快速額度試算<span>急用周轉首選</span></h1></div><p>需求金額最高可選 <strong>NT$3,000,000</strong></p></header>
- <section id="calculator" class="screen">
-  <div class="calculator-panel">
-   <div class="amount"><label for="amount">申請金額</label><strong id="amount-value">NT$ 100,000</strong><input id="amount" type="range" min="50000" max="3000000" step="50000" value="100000"><div class="limits"><span>NT$ 50,000</span><span>NT$ 3,000,000</span></div></div>
-   <div class="term-section"><h2>還款期數</h2><div class="terms choices"><button data-term="24">24期</button><button data-term="36">36期</button><button data-term="60" class="selected">60期</button><button data-term="84">84期</button><button data-term="120">120期</button><button data-term="144">144期</button><button data-term="180">180期</button><button data-term="240">240期</button><button data-term="300">300期</button><button data-term="360">360期</button></div></div>
-   <details class="purpose-section"><summary><span>貸款用途</span><strong id="purpose-value">日常資金調度</strong><b aria-hidden="true">⌄</b></summary><div class="purposes choices"><button class="selected">日常資金調度</button><button>整合既有貸款</button><button>自營生意備款</button><button>家庭臨時支出</button><button>設備工具添購</button><button>其他資金安排</button></div></details>
-   <div class="result"><div class="result-title">試算結果（僅供參考）</div><div class="payment-row"><div><p>每月應還</p><strong id="payment">NT$ 1,775</strong></div><div class="rate-block"><span>年利率</span><b id="rate">2.5%</b></div></div><details class="cost-details"><summary>查看試算明細<span aria-hidden="true">›</span></summary><div class="metrics"><div><span>總利息</span><b id="interest"></b></div><div><span>總還款</span><b id="total"></b></div></div></details></div>
-  </div>
-  <div class="apply-dock"><div class="optical-activity-slot"><aside class="application-notice" aria-label="歷史客戶申請紀錄，非核貸結果"><span class="optical-activity-label">客戶動態</span><span class="optical-activity-copy"><span class="capsule-person"><span id="notice-city">臺北市</span><strong id="notice-name">陳*華</strong></span><span class="capsule-status" id="notice-time">已完成申請</span></span><strong class="notice-amount"><span id="notice-amount">50</span><small>萬</small></strong></aside></div><button class="primary" id="apply">立即申請貸款 <span class="optical-arrow" aria-hidden="true">→</span></button></div>
-  <p class="disclaimer">利率與期數為試算假設。實際額度、利率、期數及結果依個別評估為準。</p>
- </section>
- <section id="application" class="screen" hidden>
-  <div class="application-heading"><h2>填寫申請資料</h2><p>請填寫本人真實資料，方便專員接續確認。</p></div>
-  <form id="lead-form" name="lead-form" class="application-workspace" novalidate>
-   <details id="amount-editor" class="amount-editor" open><summary><div><span>需求金額</span><strong id="summary">5萬-10萬</strong></div><span class="edit-amount">修改 <b aria-hidden="true">⌄</b></span></summary><div class="bands"><button type="button" data-band="5萬-10萬">5萬-10萬</button><button type="button" data-band="10萬-30萬">10萬-30萬</button><button type="button" data-band="30萬-50萬">30萬-50萬</button><button type="button" data-band="50萬以上">50萬以上</button></div></details>
-   <div class="identity-fields">
-    <label class="field" for="name">真實姓名<input id="name" name="name" autocomplete="name" enterkeyhint="next" placeholder="請填寫本人真實姓名" maxlength="30" aria-describedby="name-error"><span class="field-error" id="name-error" data-error-for="name" aria-live="polite"></span></label>
-    <label class="field" for="age">年齡<input id="age" name="age" type="tel" inputmode="numeric" enterkeyhint="next" maxlength="3" placeholder="例如 35" aria-describedby="age-hint age-error"><small id="age-hint">18–60 歲可辦理；60 歲以上目前無法辦理</small><span class="field-error" id="age-error" data-error-for="age" aria-live="polite"></span></label>
-    <label class="field" for="phone">手機號碼<input id="phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="done" placeholder="請填寫手機號碼" aria-describedby="phone-error"><span class="field-error" id="phone-error" data-error-for="phone" aria-live="polite"></span></label>
-   </div>
-   <fieldset class="warning-fieldset"><legend>是否為警示戶/告誡戶</legend><div class="warning-options"><label><input type="radio" name="warning_account" value="非警示戶"><span>否</span></label><label><input type="radio" name="warning_account" value="警示戶"><span>是</span></label></div><p id="warning-help">本服務目前不受理警示戶或告誡戶申請。</p><p class="field-error" data-error-for="warning_account" role="alert"></p><p id="form-status" role="status" aria-live="polite"></p></fieldset>
-   <p class="privacy">本頁資料採加密傳輸，僅供專員聯繫與需求確認使用</p>
-   <div class="form-submit"><button type="submit" class="primary" id="next">立即送件・確認可辦額度</button></div>
-  </form>
- </section>
- <section id="success" class="screen" tabindex="-1" hidden><div class="card success"><div class="check">✓</div><h1>資料已送出<br>還差最後一步</h1><p>請加入 LINE 並主動傳送姓名，專員收到後才能接續確認。</p><div class="summary"><span>進入 LINE 後請傳送</span><strong id="line-name-to-send"></strong></div><a class="line" id="line-add-button" href="#" target="_blank" rel="noopener">LINE　複製姓名並加入 LINE</a><p id="copy-line-name-status" role="status" aria-live="polite">點擊按鈕時會先嘗試複製姓名。</p></div></section>
-</main></body></html>
+<body>
+  <header class="masthead shell">
+    <div class="wordmark"><span class="seal" aria-hidden="true">至</span><span>至樂國際有限公司</span></div>
+    <span class="service">線上額度評估</span>
+  </header>
+  <main class="shell">
+    <section id="estimate" class="estimate-grid" aria-labelledby="home-title">
+      <div class="introduction">
+        <figure class="shore"><img src="./copper-shore.webp" alt="" width="1200" height="676" fetchpriority="high"></figure>
+        <div class="intro-copy">
+          <h1 id="home-title">快速額度試算<span>急用周轉首選</span></h1>
+          <p>需求金額最高可選 <strong>NT$3,000,000</strong></p>
+        </div>
+        <aside class="activity" aria-label="客戶申請範例">
+          <span class="activity-label">客戶動態<span>申請範例</span></span>
+          <span id="activity-example">臺北市 · 已完成申請</span><strong id="activity-amount">50萬</strong>
+        </aside>
+      </div>
+      <section class="workbench" aria-label="貸款試算">
+        <div class="amount-head"><label for="amount">申請金額</label><output id="amount-label" for="amount">NT$ 100,000</output></div>
+        <input id="amount" class="range" type="range" min="50000" max="3000000" step="50000" value="100000" aria-valuetext="NT$ 100,000">
+        <div class="range-caption"><span>NT$ 50,000</span><span>NT$ 3,000,000</span></div>
+        <fieldset class="terms">
+          <legend>還款期數</legend>
+          <div class="term-grid">
+            <label><input type="radio" name="months" value="24"><span>24期</span></label>
+            <label><input type="radio" name="months" value="36"><span>36期</span></label>
+            <label><input type="radio" name="months" value="60" checked><span>60期</span></label>
+            <label><input type="radio" name="months" value="84"><span>84期</span></label>
+            <label><input type="radio" name="months" value="120"><span>120期</span></label>
+            <label><input type="radio" name="months" value="144"><span>144期</span></label>
+            <label><input type="radio" name="months" value="180"><span>180期</span></label>
+            <label><input type="radio" name="months" value="240"><span>240期</span></label>
+            <label><input type="radio" name="months" value="300"><span>300期</span></label>
+            <label><input type="radio" name="months" value="360"><span>360期</span></label>
+          </div>
+        </fieldset>
+        <label class="purpose" for="purpose"><span>貸款用途</span><select id="purpose"><option>日常資金調度</option><option>整合既有貸款</option><option>自營生意備款</option><option>家庭臨時支出</option><option>設備工具添購</option><option>其他資金安排</option></select></label>
+        <div class="quote">
+          <div class="quote-main"><div><span class="quote-label">每月應還</span><output id="payment">NT$ 1,775</output></div><div class="rate"><span>試算年利率</span><strong id="annual-rate">2.5%</strong></div></div>
+          <details class="quote-detail"><summary>查看試算明細</summary><dl><div><dt>總利息</dt><dd id="total-interest"></dd></div><div><dt>總還款</dt><dd id="total-payment"></dd></div></dl></details>
+        </div>
+        <button id="open-application" type="button" class="action">立即申請貸款<span aria-hidden="true">→</span></button>
+        <p class="fine-print">利率與期數為試算假設。實際額度、利率、期數及結果依個別評估為準。</p>
+      </section>
+    </section>
+    <section id="application" class="application" aria-labelledby="application-title" hidden>
+      <header class="flow-heading"><button type="button" class="back" id="return-estimate">← 返回試算</button><h1 id="application-title" tabindex="-1">填寫申請資料</h1><p>請填寫本人真實資料，方便專員接續確認。</p></header>
+      <form id="lead-form" class="workbench form-panel" novalidate>
+        <fieldset class="band-panel"><legend>需求金額</legend>
+          <div class="bands">
+            <label><input type="radio" name="amount_band" value="5萬-10萬" checked><span>5萬-10萬</span></label>
+            <label><input type="radio" name="amount_band" value="10萬-30萬"><span>10萬-30萬</span></label>
+            <label><input type="radio" name="amount_band" value="30萬-50萬"><span>30萬-50萬</span></label>
+            <label><input type="radio" name="amount_band" value="50萬以上"><span>50萬以上</span></label>
+          </div>
+        </fieldset>
+        <div class="identity">
+          <label class="field" for="name"><span>真實姓名</span><input id="name" name="name" required maxlength="30" autocomplete="name" placeholder="請填寫本人真實姓名" aria-describedby="name-error"><span id="name-error" class="field-error"></span></label>
+          <label class="field" for="age"><span>年齡</span><input id="age" name="age" required inputmode="numeric" maxlength="3" placeholder="例如 35" aria-describedby="age-error"><span id="age-error" class="field-error"></span></label>
+          <label class="field" for="phone"><span>手機號碼</span><input id="phone" name="phone" required type="tel" autocomplete="tel" placeholder="請填寫手機號碼" aria-describedby="phone-error"><span id="phone-error" class="field-error"></span></label>
+        </div>
+        <fieldset class="bank-panel" aria-describedby="warning-note">
+          <legend>是否為警示戶/告誡戶</legend>
+          <div class="bank-choices">
+            <label><input type="radio" name="warning_account" value="非警示戶" required><span>否</span></label>
+            <label><input type="radio" name="warning_account" value="警示戶" required><span>是</span></label>
+          </div>
+          <p id="warning-note" class="fine-print">本服務目前不受理警示戶或告誡戶申請。</p>
+        </fieldset>
+        <p class="fine-print privacy">本頁資料採加密傳輸，僅供專員聯繫與需求確認使用。</p>
+        <p id="form-message" role="status" aria-live="polite"></p>
+        <button id="submit-lead" class="action" type="submit">立即送件・確認可辦額度<span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+    <section id="success" class="application" aria-labelledby="success-title" hidden>
+      <header class="flow-heading"><h1 id="success-title" tabindex="-1">資料已送出</h1><p>請加入 LINE 並主動傳送姓名，專員收到後才能接續確認。</p></header>
+      <div class="workbench success-panel">
+        <div class="handover"><span>進入 LINE 後請傳送</span><strong id="handover-name"></strong></div>
+        <a id="line-link" class="action" target="_blank" rel="noopener" hidden>複製姓名並加入 LINE<span aria-hidden="true">↗</span></a>
+        <p id="line-message" role="status" class="fine-print" aria-live="polite"></p>
+        <button id="retry-line" class="back" type="button" hidden>重新載入 LINE 連結</button>
+      </div>
+    </section>
+    <noscript><p class="fine-print">請啟用 JavaScript 後再進行試算或申請。</p></noscript>
+  </main>
+  <footer class="shell footer"><span>至樂國際有限公司</span><span id="preview-note" hidden>本地預覽：不會送出真實訂單或像素事件</span></footer>
+</body>
+</html>
