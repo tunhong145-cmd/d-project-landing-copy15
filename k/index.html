@@ -2,23 +2,82 @@
 <html lang="zh-Hant">
 <head>
  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
- <meta name="theme-color" content="#f8f7f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#222b20" media="(prefers-color-scheme: dark)"><title>資金需求線上評估</title>
- <link rel="stylesheet" href="base.css?v=20261106-k-olive-original"><link rel="stylesheet" href="notice.css?v=20261106-k-olive-original"><link rel="stylesheet" href="ice.css?v=20261106-k-olive-original"><link rel="stylesheet" href="copper.css?v=20261106-k-olive-original"><link rel="stylesheet" href="olive.css?v=20261106-k-olive-original">
- <script src="../repo-pixels.js?v=20261010-1"></script><script src="k-copper-transport.js?v=20261106-k-olive-original" defer></script><script src="app.js?v=20261111-warning-label" defer></script><script src="notice.js?v=20261106-k-olive-original" defer></script><script src="ice.js?v=20261106-k-olive-original" defer></script>
+ <meta name="theme-color" content="#f7f6e9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#f7f6e9" media="(prefers-color-scheme: dark)"><title>資金需求線上評估</title>
+ <link rel="stylesheet" href="jade.css?v=20261212-1">
+ <script src="../repo-pixels.js?v=20261010-1"></script><script src="k-copper-transport.js?v=20261106-k-olive-original" defer></script><script src="app.js?v=20261111-warning-label" defer></script><script src="notice.js?v=20261106-k-olive-original" defer></script><script src="jade.js?v=20261212-1" defer></script>
 </head>
-<body><main class="app">
- <header class="intro-module"><span class="company-name">創國國際科技有限公司</span><div class="top"><button id="back" aria-label="返回上一頁">‹</button><h1>3分鐘快速額度測算<span>｜急用周轉首選</span></h1></div><p>最高可貸 <strong>NT$3,000,000</strong>・免聯徵、免保人</p></header>
- <section id="calculator" class="screen">
-  <div class="calculator-panel">
-   <div class="amount"><label for="amount">申請金額</label><strong id="amount-value">NT$ 100,000</strong><input id="amount" type="range" min="50000" max="3000000" step="50000" value="100000"><div class="limits"><span>NT$ 50,000</span><span>NT$ 3,000,000</span></div></div>
-   <div class="term-section"><h2>還款期數</h2><div class="terms choices"><button data-term="24">24期</button><button data-term="36">36期</button><button data-term="60" class="selected">60期</button><button data-term="84">84期</button><button data-term="120">120期</button><button data-term="144">144期</button><button data-term="180">180期</button><button data-term="240">240期</button><button data-term="300">300期</button><button data-term="360">360期</button></div></div>
-   <details class="purpose-section"><summary><span>貸款用途</span><strong id="purpose-value">日常資金調度</strong><b aria-hidden="true">⌄</b></summary><div class="purposes choices"><button class="selected">日常資金調度</button><button>整合既有貸款</button><button>自營生意備款</button><button>家庭臨時支出</button><button>設備工具添購</button><button>其他資金安排</button></div></details>
-   <div class="result"><div class="result-title">試算結果（僅供參考）</div><div class="payment-row"><div><p>每月應還</p><strong id="payment">NT$ 1,775</strong></div><div class="rate-block"><span>年利率</span><b id="rate">2.5%</b></div></div><details class="cost-details"><summary>查看試算明細<span aria-hidden="true">›</span></summary><div class="metrics"><div><span>總利息</span><b id="interest"></b></div><div><span>總還款</span><b id="total"></b></div></div></details></div>
-  </div>
-  <p class="disclaimer">以上試算僅供參考，實際額度、利率、期數及結果依最終評估為準。</p>
-  <div class="apply-dock"><aside class="application-notice" aria-label="客戶申請紀錄，非核貸結果"><span class="capsule-person"><span id="notice-city">臺北市</span><strong id="notice-name">陳*華</strong></span><span class="capsule-status" id="notice-time">已完成申請</span><strong class="notice-amount"><span id="notice-amount">50</span><small>萬</small></strong></aside><button class="primary" id="apply">立即申請貸款 <span aria-hidden="true">›</span></button></div>
+<body class="jade">
+<main class="app">
+  <section id="calculator" class="screen">
+  <header class="intro-module">
+    <div class="art" aria-hidden="true">
+      <img src="jade.webp" width="1160" height="580" fetchpriority="high" alt="">
+      <canvas width="780" height="390"></canvas>
+    </div>
+    <div class="hero-text">
+      <p class="signature"><i data-icon="mark"></i>線上額度評估</p>
+      <h1>快速額度試算<span>急用周轉首選</span></h1>
+      <p class="max">需求金額最高可選 <b>NT$3,000,000</b></p>
+    </div>
+  </header>
+  <section class="panel" aria-label="貸款試算">
+    <div class="controls">
+      <div class="amount">
+        <div class="row"><label for="amount"><i data-icon="wallet"></i>申請金額</label>
+          <output for="amount"><b id="amount-value">NT$ 100,000</b></output></div>
+        <input type="range" min="50000" max="3000000" step="50000" value="100000" id="amount">
+        <div class="bounds row"><span>NT$ 50,000</span><span>NT$ 3,000,000</span></div>
+      </div>
+      <section class="period">
+        <h2><i data-icon="date"></i>還款期數</h2>
+        <div class="terms" role="group" aria-label="還款期數">
+          <button data-term="24" aria-pressed="false">24<span>期</span></button>
+          <button data-term="36" aria-pressed="false">36<span>期</span></button>
+          <button data-term="60" aria-pressed="true">60<span>期</span></button>
+          <button data-term="84" aria-pressed="false">84<span>期</span></button>
+          <button data-term="120" aria-pressed="false">120<span>期</span></button>
+          <button data-term="144" aria-pressed="false">144<span>期</span></button>
+          <button data-term="180" aria-pressed="false">180<span>期</span></button>
+          <button data-term="240" aria-pressed="false">240<span>期</span></button>
+          <button data-term="300" aria-pressed="false">300<span>期</span></button>
+          <button data-term="360" aria-pressed="false">360<span>期</span></button>
+        </div>
+      </section>
+      <button id="purpose" class="row" aria-haspopup="dialog">
+        <span><i data-icon="purpose"></i>貸款用途</span>
+        <strong><span id="purpose-value">日常資金調度</span><i data-icon="down"></i></strong>
+      </button>
+    </div>
+    <div class="result">
+      <div class="engraving" aria-hidden="true"></div>
+      <div class="row numbers">
+        <div><p>每月應還</p><strong id="payment" class="pay">NT$ 1,775</strong></div>
+        <div class="rate-box"><p>試算年利率</p><b id="rate">2.5%</b></div>
+      </div>
+      <button id="detail" class="row" aria-haspopup="dialog">查看試算明細<i data-icon="right"></i></button>
+    </div>
+    <div class="foot">
+      <aside class="application-notice" aria-label="歷史申請紀錄，非核貸結果">
+          <span class="activity"><i data-icon="signal"></i>客戶動態</span>
+          <span class="ticker"><span class="who"><span><span id="notice-city">臺北市</span>　<strong id="notice-name">陳*華</strong></span><small id="notice-time">歷史申請紀錄</small></span>
+          <b><span id="notice-amount">50</span> 萬</b></span>
+        </aside>
+      <button id="apply" class="cta primary">立即申請貸款<i data-icon="arrow"></i></button>
+      <p class="note">利率與期數為試算假設。實際額度、利率、期數及結果依個別評估為準。</p>
+    </div>
+  </section>
+  <dialog id="costs" aria-labelledby="cost-title">
+    <div class="row dialog-head"><h2 id="cost-title">試算明細</h2><button aria-label="關閉"><i data-icon="close"></i></button></div>
+    <dl><div class="row"><dt>總利息</dt><dd id="interest"></dd></div><div class="row"><dt>總還款</dt><dd id="total"></dd></div></dl>
+    <p>本息平均攤還，每月一期。結果各自四捨五入至元，未計入其他費用。僅供試算參考。</p>
+  </dialog>
+  <dialog id="uses" aria-labelledby="use-title">
+    <div class="row dialog-head"><h2 id="use-title">貸款用途</h2><button aria-label="關閉"><i data-icon="close"></i></button></div>
+    <div class="purposes options"><button class="selected" aria-pressed="true">日常資金調度</button><button>整合既有貸款</button><button>自營生意備款</button><button>家庭臨時支出</button><button>設備工具添購</button><button>其他資金安排</button></div>
+  </dialog>
  </section>
  <section id="application" class="screen" hidden>
+  <div class="bar"><button id="back" type="button" aria-label="返回上一頁"><i data-icon="right"></i></button>創國國際科技有限公司</div>
   <div class="application-heading"><h2>填寫申請資料</h2><p>請填寫本人真實資料，方便專員接續確認。</p></div>
   <form id="lead-form" name="lead-form" class="application-workspace" novalidate>
    <details id="amount-editor" class="amount-editor" open><summary><div><span>需求金額</span><strong id="summary">5萬-10萬</strong></div><span class="edit-amount">修改 <b aria-hidden="true">⌄</b></span></summary><div class="bands"><button type="button" data-band="5萬-10萬">5萬-10萬</button><button type="button" data-band="10萬-30萬">10萬-30萬</button><button type="button" data-band="30萬-50萬">30萬-50萬</button><button type="button" data-band="50萬以上">50萬以上</button></div></details>
@@ -33,4 +92,5 @@
   </form>
  </section>
  <section id="success" class="screen" tabindex="-1" hidden><div class="card success"><div class="check">✓</div><h1>資料已送出<br>還差最後一步</h1><p>請加入 LINE 並主動傳送姓名，專員收到後才能接續確認。</p><div class="summary"><span>進入 LINE 後請傳送</span><strong id="line-name-to-send"></strong></div><a class="line" id="line-add-button" href="#" target="_blank" rel="noopener">LINE　複製姓名並加入 LINE</a><p id="copy-line-name-status" role="status" aria-live="polite">點擊按鈕時會先嘗試複製姓名。</p></div></section>
+ <footer>創國國際科技有限公司</footer>
 </main></body></html>
