@@ -1,96 +1,23 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
- <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
- <meta name="theme-color" content="#f7f6e9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#f7f6e9" media="(prefers-color-scheme: dark)"><title>資金需求線上評估</title>
- <link rel="stylesheet" href="jade.css?v=20261212-1">
- <script src="../repo-pixels.js?v=20261010-1"></script><script src="k-copper-transport.js?v=20261106-k-olive-original" defer></script><script src="app.js?v=20261111-warning-label" defer></script><script src="notice.js?v=20261106-k-olive-original" defer></script><script src="jade.js?v=20261212-1" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>暫停受理申請</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; }
+    body { margin: 0; color: CanvasText; background: Canvas; }
+    main { max-width: 34rem; margin: 18vh auto 0; padding: 1.5rem; }
+    h1 { font-size: clamp(1.55rem, 5vw, 2.25rem); margin: 0 0 .45rem; }
+    p { margin: 0; }
+  </style>
 </head>
-<body class="jade">
-<main class="app">
-  <section id="calculator" class="screen">
-  <header class="intro-module">
-    <div class="art" aria-hidden="true">
-      <img src="jade.webp" width="1160" height="580" fetchpriority="high" alt="">
-      <canvas width="780" height="390"></canvas>
-    </div>
-    <div class="hero-text">
-      <p class="signature"><i data-icon="mark"></i>線上額度評估</p>
-      <h1>快速額度試算<span>急用周轉首選</span></h1>
-      <p class="max">需求金額最高可選 <b>NT$3,000,000</b></p>
-    </div>
-  </header>
-  <section class="panel" aria-label="貸款試算">
-    <div class="controls">
-      <div class="amount">
-        <div class="row"><label for="amount"><i data-icon="wallet"></i>申請金額</label>
-          <output for="amount"><b id="amount-value">NT$ 100,000</b></output></div>
-        <input type="range" min="50000" max="3000000" step="50000" value="100000" id="amount">
-        <div class="bounds row"><span>NT$ 50,000</span><span>NT$ 3,000,000</span></div>
-      </div>
-      <section class="period">
-        <h2><i data-icon="date"></i>還款期數</h2>
-        <div class="terms" role="group" aria-label="還款期數">
-          <button data-term="24" aria-pressed="false">24<span>期</span></button>
-          <button data-term="36" aria-pressed="false">36<span>期</span></button>
-          <button data-term="60" aria-pressed="true">60<span>期</span></button>
-          <button data-term="84" aria-pressed="false">84<span>期</span></button>
-          <button data-term="120" aria-pressed="false">120<span>期</span></button>
-          <button data-term="144" aria-pressed="false">144<span>期</span></button>
-          <button data-term="180" aria-pressed="false">180<span>期</span></button>
-          <button data-term="240" aria-pressed="false">240<span>期</span></button>
-          <button data-term="300" aria-pressed="false">300<span>期</span></button>
-          <button data-term="360" aria-pressed="false">360<span>期</span></button>
-        </div>
-      </section>
-      <button id="purpose" class="row" aria-haspopup="dialog">
-        <span><i data-icon="purpose"></i>貸款用途</span>
-        <strong><span id="purpose-value">日常資金調度</span><i data-icon="down"></i></strong>
-      </button>
-    </div>
-    <div class="result">
-      <div class="engraving" aria-hidden="true"></div>
-      <div class="row numbers">
-        <div><p>每月應還</p><strong id="payment" class="pay">NT$ 1,775</strong></div>
-        <div class="rate-box"><p>試算年利率</p><b id="rate">2.5%</b></div>
-      </div>
-      <button id="detail" class="row" aria-haspopup="dialog">查看試算明細<i data-icon="right"></i></button>
-    </div>
-    <div class="foot">
-      <aside class="application-notice" aria-label="歷史申請紀錄，非核貸結果">
-          <span class="activity"><i data-icon="signal"></i>客戶動態</span>
-          <span class="ticker"><span class="who"><span><span id="notice-city">臺北市</span>　<strong id="notice-name">陳*華</strong></span><small id="notice-time">歷史申請紀錄</small></span>
-          <b><span id="notice-amount">50</span> 萬</b></span>
-        </aside>
-      <button id="apply" class="cta primary">立即申請貸款<i data-icon="arrow"></i></button>
-      <p class="note">利率與期數為試算假設。實際額度、利率、期數及結果依個別評估為準。</p>
-    </div>
-  </section>
-  <dialog id="costs" aria-labelledby="cost-title">
-    <div class="row dialog-head"><h2 id="cost-title">試算明細</h2><button aria-label="關閉"><i data-icon="close"></i></button></div>
-    <dl><div class="row"><dt>總利息</dt><dd id="interest"></dd></div><div class="row"><dt>總還款</dt><dd id="total"></dd></div></dl>
-    <p>本息平均攤還，每月一期。結果各自四捨五入至元，未計入其他費用。僅供試算參考。</p>
-  </dialog>
-  <dialog id="uses" aria-labelledby="use-title">
-    <div class="row dialog-head"><h2 id="use-title">貸款用途</h2><button aria-label="關閉"><i data-icon="close"></i></button></div>
-    <div class="purposes options"><button class="selected" aria-pressed="true">日常資金調度</button><button>整合既有貸款</button><button>自營生意備款</button><button>家庭臨時支出</button><button>設備工具添購</button><button>其他資金安排</button></div>
-  </dialog>
- </section>
- <section id="application" class="screen" hidden>
-  <div class="bar"><button id="back" type="button" aria-label="返回上一頁"><i data-icon="right"></i></button>日冠國際有限公司</div>
-  <div class="application-heading"><h2>填寫申請資料</h2><p>請填寫本人真實資料，方便專員接續確認。</p></div>
-  <form id="lead-form" name="lead-form" class="application-workspace" novalidate>
-   <details id="amount-editor" class="amount-editor" open><summary><div><span>需求金額</span><strong id="summary">5萬-10萬</strong></div><span class="edit-amount">修改 <b aria-hidden="true">⌄</b></span></summary><div class="bands"><button type="button" data-band="5萬-10萬">5萬-10萬</button><button type="button" data-band="10萬-30萬">10萬-30萬</button><button type="button" data-band="30萬-50萬">30萬-50萬</button><button type="button" data-band="50萬以上">50萬以上</button></div></details>
-   <div class="identity-fields">
-    <label class="field" for="name">真實姓名<input id="name" name="name" autocomplete="name" enterkeyhint="next" placeholder="請填寫本人真實姓名" maxlength="30" aria-describedby="name-error"><span class="field-error" id="name-error" data-error-for="name" aria-live="polite"></span></label>
-    <label class="field" for="age">年齡<input id="age" name="age" type="tel" inputmode="numeric" enterkeyhint="next" maxlength="3" placeholder="例如 35" aria-describedby="age-hint age-error"><small id="age-hint">18-60 歲可辦理；60 歲以上目前無法辦理</small><span class="field-error" id="age-error" data-error-for="age" aria-live="polite"></span></label>
-    <label class="field" for="phone">手機號碼<input id="phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="done" placeholder="請填寫手機號碼" aria-describedby="phone-error"><span class="field-error" id="phone-error" data-error-for="phone" aria-live="polite"></span></label>
-   </div>
-   <fieldset class="warning-fieldset"><legend>是否為警示戶/告誡戶</legend><div class="warning-options"><label><input type="radio" name="warning_account" value="非警示戶"><span>否</span></label><label><input type="radio" name="warning_account" value="警示戶"><span>是</span></label></div><p id="warning-help">本服務目前不受理警示戶或告誡戶申請。</p><p class="field-error" data-error-for="warning_account" role="alert"></p><p id="form-status" role="status" aria-live="polite"></p></fieldset>
-   <p class="privacy">本頁資料採加密傳輸，僅供專員聯繫與需求確認使用</p>
-   <div class="form-submit"><button type="submit" class="primary" id="next">立即送件・確認可辦額度</button></div>
-  </form>
- </section>
- <section id="success" class="screen" tabindex="-1" hidden><div class="card success"><div class="check">✓</div><h1>資料已送出<br>還差最後一步</h1><p>請加入 LINE 並主動傳送姓名，專員收到後才能接續確認。</p><div class="summary"><span>進入 LINE 後請傳送</span><strong id="line-name-to-send"></strong></div><a class="line" id="line-add-button" href="#" target="_blank" rel="noopener">LINE　複製姓名並加入 LINE</a><p id="copy-line-name-status" role="status" aria-live="polite">點擊按鈕時會先嘗試複製姓名。</p></div></section>
- <footer>日冠國際有限公司</footer>
-</main></body></html>
+<body>
+  <main>
+    <h1>本站暫停受理申請</h1>
+    <p>目前無法透過此網站送件，敬請見諒。</p>
+  </main>
+</body>
+</html>
